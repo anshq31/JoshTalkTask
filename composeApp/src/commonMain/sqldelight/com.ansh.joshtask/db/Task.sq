@@ -1,0 +1,27 @@
+import com.ansh.joshtask.domain.TaskType;
+
+
+CREATE TABLE TaskEntity(
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+
+    task_type TEXT AS TaskType NOT NULL,
+
+    timestamp TEXT NOT NULL,
+    duration_sec INTEGER NOT NULL,
+    audio_path TEXT,
+    image_path_or_url TEXT,
+    text_content TEXT
+);
+
+insertTask:
+INSERT INTO TaskEntity(task_type,timestamp,duration_sec,audio_path,image_path_or_url,text_content)
+VALUES (?,?,?,?,?,?);
+
+getAllTasks:
+SELECT * FROM TaskEntity ORDER BY timestamp DESC;
+
+getTotalDuration:
+SELECT SUM(duration_sec) FROM TaskEntity;
+
+getTaskCount:
+SELECT COUNT(id) FROM TaskEntity;
